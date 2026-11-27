@@ -70,7 +70,8 @@ export const useTransactionsSummary = (merchantId, options = {}) => {
     if (!keyword) return transactions.value;
 
     return transactions.value.filter((transaction) => {
-      const haystack = `${transaction.name || ""} ${transaction.phone || ""}`.toLowerCase();
+      const haystack =
+        `${transaction.name || ""} ${transaction.phone || ""}`.toLowerCase();
       return haystack.includes(keyword);
     });
   });
@@ -98,7 +99,13 @@ export const useTransactionsSummary = (merchantId, options = {}) => {
         }
         return acc;
       },
-      { totalCount: 0, totalAmount: 0, successCount: 0, failedCount: 0, pendingCount: 0 },
+      {
+        totalCount: 0,
+        totalAmount: 0,
+        successCount: 0,
+        failedCount: 0,
+        pendingCount: 0,
+      },
     );
   });
 
@@ -137,7 +144,8 @@ export const useTransactionsSummary = (merchantId, options = {}) => {
     });
 
     const monthLabel = selectedMonth.value
-      ? MONTH_OPTIONS.find((month) => month.value === selectedMonth.value)?.label
+      ? MONTH_OPTIONS.find((month) => month.value === selectedMonth.value)
+          ?.label
       : "all-months";
     const yearLabel = selectedYear.value || "all-years";
     const filename = `transactions-summary-${monthLabel}-${yearLabel}.csv`
