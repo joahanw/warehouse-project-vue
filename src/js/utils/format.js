@@ -45,3 +45,20 @@ export const formatLabel = (value) => {
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 };
+
+// Formats a date as "Nov 27, 2026". Plain "YYYY-MM-DD" strings are parsed
+// as local dates so they don't shift a day because of the timezone.
+export const formatDate = (value) => {
+  if (!value) return "-";
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
+  const parsed = match
+    ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+    : new Date(value);
+  if (Number.isNaN(parsed.getTime())) return "-";
+
+  return parsed.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+};

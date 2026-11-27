@@ -3,6 +3,7 @@ import { getTransactions } from "@/js/api/transaction";
 import {
   MONTH_OPTIONS,
   formatCurrency,
+  formatDate,
   formatDateTime,
   formatLabel,
 } from "@/js/utils/format";
@@ -134,7 +135,7 @@ export const useTransactionsSummary = (merchantId, options = {}) => {
         transaction.name || "-",
         transaction.phone || "-",
         formatLabel(transaction.paymentMethod),
-        transaction.deliveryDate || "-",
+        formatDate(transaction.deliveryDate),
         transaction.transactionProducts?.length || 0,
         Number(transaction.shippingCost) || 0,
         transaction.grandTotal || 0,
