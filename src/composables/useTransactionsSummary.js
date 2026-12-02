@@ -110,6 +110,16 @@ export const useTransactionsSummary = (merchantId, options = {}) => {
     );
   });
 
+  const formatProductNames = (transactionProducts) => {
+    if (!transactionProducts?.length) return "-";
+    return transactionProducts
+      .map((item) => {
+        const name = item.product?.name || "Unknown Product";
+        return item.quantity ? `${name} (${item.quantity}x)` : name;
+      })
+      .join("; ");
+  };
+
   const exportCsv = () => {
     const headers = [
       "No",
@@ -136,7 +146,7 @@ export const useTransactionsSummary = (merchantId, options = {}) => {
         transaction.phone || "-",
         formatLabel(transaction.paymentMethod),
         formatDate(transaction.deliveryDate),
-        transaction.transactionProducts?.length || 0,
+        formatProductNames(transaction.transactionProducts),
         Number(transaction.shippingCost) || 0,
         transaction.grandTotal || 0,
         getPaymentStatusBadge(transaction.paymentStatus).label,
