@@ -146,6 +146,15 @@ const routes = [
     },
   },
   {
+    path: "/orders",
+    name: "OrdersManager",
+    component: () => import("@/views/orders/Orders.vue"),
+    meta: {
+      requiresAuth: true,
+      roles: ["manager"],
+    },
+  },
+  {
     path: "/add-merchants",
     name: "AddMerchants",
     component: () => import("@/views/merchants/AddMerchants.vue"),
@@ -302,6 +311,15 @@ const routes = [
     path: "/transactions/summary",
     name: "TransactionsSummary",
     component: () => import("@/views/transactions/Summary.vue"),
+    meta: {
+      requiresAuth: true,
+      roles: ["keeper"],
+    },
+  },
+  {
+    path: "/transactions/orders",
+    name: "Orders",
+    component: () => import("@/views/transactions/Orders.vue"),
     meta: {
       requiresAuth: true,
       roles: ["keeper"],
