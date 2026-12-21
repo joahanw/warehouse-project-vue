@@ -137,11 +137,12 @@ export const useOrders = (merchantId, options = {}) => {
     ordersForDate.value.reduce(
       (acc, transaction) => {
         acc.orderCount += 1;
-        acc.itemCount += (transaction.transactionProducts || []).reduce(
-          (sum, item) => sum + (Number(item.quantity) || 0),
-          0,
-        );
+        // Only paid orders need preparing; pending and failed ones are skipped.
         if (isSuccessStatus(transaction.paymentStatus)) {
+          acc.itemCount += (transaction.transactionProducts || []).reduce(
+            (sum, item) => sum + (Number(item.quantity) || 0),
+            0,
+          );
           acc.paidAmount += Number(transaction.grandTotal) || 0;
         }
         return acc;
