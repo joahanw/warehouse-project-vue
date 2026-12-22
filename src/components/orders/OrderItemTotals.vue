@@ -38,15 +38,13 @@
             class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-bold text-monday-gray"
             >{{ getInitials(item.name) }}</span
           >
-          <p
-            class="text-sm font-semibold leading-tight truncate"
-            :title="item.name"
-          >
+          <p class="min-w-0 text-sm font-semibold leading-snug break-words">
             {{ item.name }}
           </p>
         </div>
 
-        <p class="flex items-baseline gap-1">
+        <!-- mt-auto keeps numbers aligned when names wrap to more lines. -->
+        <p class="mt-auto flex items-baseline gap-1">
           <span class="font-bold text-3xl leading-none">{{
             item.quantity
           }}</span>
