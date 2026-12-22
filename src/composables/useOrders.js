@@ -151,6 +151,42 @@ export const useOrders = (merchantId, options = {}) => {
     ),
   );
 
+  // Quantity per product for the selected day, from paid orders only.
+  const itemTotals = computed(() => {
+    const groups = new Map();
+    for (const transaction of ordersForDate.value) {
+      if (!isSuccessStatus(transaction.paymentStatus)) continue;
+
+      for (const item of transaction.transactionProducts || []) {
+        const quantity = Number(item.quantity) || 0;
+        if (!quantity) continue;
+        const name = item.product?.name || "Unknown";
+        const key = item.product?.id ?? name.trim().toLowerCase();
+
+        let group = groups.get(key);
+        if (!group) {
+          group = {
+            key,
+            name,
+            thumbnail: item.product?.thumbnail || "",
+            quantity: 0,
+            orderIds: new Set(),
+          };
+          groups.set(key, group);
+        }
+        group.quantity += quantity;
+        group.orderIds.add(transaction.id);
+      }
+    }
+
+    return [...groups.values()]
+      .map(({ orderIds, ...group }) => ({
+        ...group,
+        orderCount: orderIds.size,
+      }))
+      .sort((a, b) => b.quantity - a.quantity || a.name.localeCompare(b.name));
+  });
+
   const goToToday = () => {
     selectedDate.value = todayKey();
   };
@@ -171,6 +207,7 @@ export const useOrders = (merchantId, options = {}) => {
     orders,
     statusCounts,
     dayStats,
+    itemTotals,
     fetchOrders,
     goToToday,
     goToPreviousDay,

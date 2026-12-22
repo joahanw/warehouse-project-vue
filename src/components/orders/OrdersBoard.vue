@@ -70,6 +70,8 @@
       </div>
     </section>
 
+    <OrderItemTotals v-if="dayStats.orderCount" :items="itemTotals" />
+
     <section
       class="flex flex-col md:flex-row md:items-center md:justify-between gap-3"
     >
@@ -175,6 +177,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import OrderCard from "@/components/orders/OrderCard.vue";
 import OrderDetailModal from "@/components/orders/OrderDetailModal.vue";
+import OrderItemTotals from "@/components/orders/OrderItemTotals.vue";
 import { STATUS_TABS, todayKey, useOrders } from "@/composables/useOrders";
 import { formatCurrency } from "@/js/utils/format";
 
@@ -193,6 +196,7 @@ const {
   orders,
   statusCounts,
   dayStats,
+  itemTotals,
   fetchOrders,
   goToToday,
   goToPreviousDay,
